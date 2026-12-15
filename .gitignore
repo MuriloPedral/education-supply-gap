@@ -1,0 +1,16 @@
+# Ambiente local e segredos
+.venv/
+.env
+
+# Cache do Python e das ferramentas
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Dados locais do pipeline
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
