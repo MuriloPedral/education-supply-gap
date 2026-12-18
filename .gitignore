@@ -14,3 +14,8 @@ data/raw/
 data/bronze/
 data/silver/
 data/gold/
+
+# Auditorias locais
+data/auditoria/
+*.zip
+github_token*

@@ -1,0 +1,42 @@
+sources:
+  censo_superior:
+    description: Microdados do Censo da Educação Superior (tabela de cursos)
+    url_template: "https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_{ano}.zip"
+    anos: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    destino: censo_superior
+    arquivo_regex: "(?i)microdados_cadastro_cursos_[0-9]{4}[.]csv$"
+    ies_regex: "(?i)microdados_(cadastro|ed_sup)_ies_[0-9]{4}[.]csv$"
+    sep: ";"
+    encoding: "ISO-8859-1"
+
+  censo_escolar_escolas:
+    description: Microdados do Censo Escolar (tabela de escolas)
+    url_template: "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_{ano}.zip"
+    anos: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    destino: censo_escolar
+    arquivo_regex: "(?i)microdados_ed_basica_[0-9]{4}[.]csv$"
+    sep: ";"
+    encoding: "ISO-8859-1"
+  sinopse_superior:
+    description: Sinopse da Educação Superior do Inep
+    url_template: "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_superior/sinopse_educacao_superior_{ano}.zip"
+    anos: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    destino: sinopse_superior
+    formato: ods
+    anexos_regex: "(?i)tab_8_[23]_dados_gerais_por_curso_[0-9]{4}[.]ods$"
+
+# Referências externas ao fluxo de ZIPs.
+referencias:
+  municipios_pr: "https://servicodados.ibge.gov.br/api/v1/localidades/estados/41/municipios?view=nivelado"
+  estimativas:
+    tabela: 6579
+    variavel: 9324
+    anos: [2017, 2018, 2019, 2020, 2021, 2024]
+    metadados: "https://servicodados.ibge.gov.br/api/v3/agregados/6579/metadados"
+  censo_demografico:
+    tabela: 9514
+    variavel: 93
+    anos: [2022]
+    classificacao: "2[6794]|287[100362,6575,6576,6577,6578,6579,6580,6581]|286[113635]"
+    metadados: "https://servicodados.ibge.gov.br/api/v3/agregados/9514/metadados"
+  amep: "https://www.amep.pr.gov.br/Pagina/Sobre-RM-de-Curitiba"
