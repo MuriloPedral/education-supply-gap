@@ -2,6 +2,8 @@
 
 **Status:** aprovado por João e Murilo para a Semana 1.
 
+> **Registro da Semana 1.** A [proposta v1.1](contrato_dados_v1_1.md) identifica as regras em revisão após a auditoria do PR #8. Consulte a [Issue #11](https://github.com/MuriloPedral/education-supply-gap/issues/11) antes de implementar a Silver.
+
 ## Escopo
 
 O Radar analisa a oferta de graduação nos 29 municípios da Região Metropolitana de Curitiba (RMC) e estima a demanda potencial a partir do ensino médio. A referência territorial separa 14 municípios do Núcleo Urbano Central (`NUC`) e 15 dos `demais_RMC`.
