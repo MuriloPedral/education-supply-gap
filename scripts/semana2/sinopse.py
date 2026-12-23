@@ -7,7 +7,7 @@ import sys
 from collections import Counter
 from zipfile import ZipFile
 
-from caminhos import BASE, LOCAL, ROOT
+from caminhos import BASE, ROOT, localizar_zip
 with (ROOT / "config/municipios_rmc.csv").open(encoding="utf-8-sig") as ref:
     RMC = {row["co_municipio"] for row in csv.DictReader(ref)}
 if len(RMC) != 29:
@@ -36,7 +36,7 @@ def census(year):
     counts = {m: Counter() for m in MODES}
     profiles = {m: Counter() for m in MODES}
     head_office, seen = {}, set()
-    with ZipFile(LOCAL / ("superior.zip" if year == 2024 else f"superior_{year}.zip")) as z:
+    with ZipFile(localizar_zip("superior.zip" if year == 2024 else f"superior_{year}.zip")) as z:
         rows = input_rows(z, rf"_IES_{year}\.CSV$")
         hdr = next(rows)
         for row in rows:
@@ -189,7 +189,7 @@ def municipal(data):
 def compare(year):
     src = census(year)
     summary = []
-    with ZipFile(LOCAL / ("sinopse_ok.zip" if year == 2024 else f"sinopse_{year}.zip")) as z:
+    with ZipFile(localizar_zip("sinopse_ok.zip" if year == 2024 else f"sinopse_{year}.zip")) as z:
         for mode, name in MODES.items():
             ref = synopsis(z, mode)
             for level, a, b in [("municipio", municipal(src[mode]), municipal(ref)),
