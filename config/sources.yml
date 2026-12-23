@@ -4,6 +4,8 @@ sources:
     url_template: "https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_{ano}.zip"
     anos: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
     destino: censo_superior
+    prefixo_auditoria: superior
+    zip_2024: superior.zip
     arquivo_regex: "(?i)microdados_cadastro_cursos_[0-9]{4}[.]csv$"
     ies_regex: "(?i)microdados_(cadastro|ed_sup)_ies_[0-9]{4}[.]csv$"
     sep: ";"
@@ -14,6 +16,8 @@ sources:
     url_template: "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_{ano}.zip"
     anos: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
     destino: censo_escolar
+    prefixo_auditoria: escolar
+    zip_2024: escolar.zip
     arquivo_regex: "(?i)microdados_ed_basica_[0-9]{4}[.]csv$"
     sep: ";"
     encoding: "ISO-8859-1"
@@ -22,6 +26,8 @@ sources:
     url_template: "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_superior/sinopse_educacao_superior_{ano}.zip"
     anos: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
     destino: sinopse_superior
+    prefixo_auditoria: sinopse
+    zip_2024: sinopse_ok.zip
     formato: ods
     anexos_regex: "(?i)tab_8_[23]_dados_gerais_por_curso_[0-9]{4}[.]ods$"
 

@@ -7,8 +7,8 @@ paths:
 scope:
   municipios_arquivo: config/municipios_rmc.csv
   total_municipios: 29
-  ano_inicio: 2020
-  ano_inicio_demanda: 2020
+  ano_inicio: 2017
+  ano_inicio_demanda: 2017
   ano_fim: 2024
   gerar_fact_oferta_ies: false
 
