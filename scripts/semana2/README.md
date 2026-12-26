@@ -4,7 +4,7 @@ A conferência cobre a RMC de 2017 a 2024. Consulte o [catálogo](../../docs/dat
 
 ## Instalação e execução
 
-Use Python 3.12 em ambiente virtual na raiz do repositório. Versão testada 3.12.14. Os [24 SHA-256](hashes.txt) identificam os ZIPs originais das três [fontes anuais](../../config/sources.yml). Coloque-os em `data/raw/semana2/` ou defina `RADAR_ZIPS` para uma pasta existente. Não extraia os arquivos.
+Use Python 3.12 em ambiente virtual na raiz do repositório. Versão testada 3.12.14. Os [24 SHA-256](hashes.txt) identificam os ZIPs originais das três [fontes anuais](../../config/sources.yml). O executor lê os ZIPs indicados em `data/raw/<destino>/_manifest.json` e confere os 24 hashes antes da execução completa. Se faltar a entrada de uma edição, procura o nome histórico em `data/raw/semana2/`. Para usar exclusivamente uma pasta plana, defina `RADAR_ZIPS` para ela. Os nomes históricos seguem a tabela abaixo. Uma entrada inválida do manifesto interrompe a leitura. Não é preciso copiar ou renomear os ZIPs do downloader.
 
 | Fonte | 2017 a 2023 | 2024 |
 |---|---|---|

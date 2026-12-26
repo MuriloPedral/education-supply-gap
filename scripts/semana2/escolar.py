@@ -6,7 +6,7 @@ import zipfile
 import openpyxl
 import pandas as pd
 
-from caminhos import BASE, LOCAL, ROOT
+from caminhos import BASE, ROOT, localizar_zip
 MED = "QT_MAT_MED"
 CURSOS = [MED + "_" + x for x in ("PROP", "CT", "NM")]
 SERIES = {c: [f"{c}_{s}" for s in ("1", "2", "3", "4", "NS")
@@ -100,7 +100,7 @@ def main():
         raise ValueError("Referência territorial inválida")
     resultados, campos, cobertura = [], [], []
     for ano in range(2017, 2025):
-        path = LOCAL / ("escolar.zip" if ano == 2024 else f"escolar_{ano}.zip")
+        path = localizar_zip("escolar.zip" if ano == 2024 else f"escolar_{ano}.zip")
         if not path.exists() or not zipfile.is_zipfile(path):
             print(ano, "pendente", flush=True)
             continue
