@@ -1,6 +1,6 @@
 # Decisões metodológicas da Semana 2
 
-João aprovou as regras abaixo para a preparação e a auditoria. A dupla ainda precisa compatibilizar o esquema da Silver com o [contrato compartilhado](contrato_dados_v1.md). A lista de [métricas](metricas.md) conserva opções para a escolha do painel.
+João aprovou as regras abaixo para a preparação e a auditoria. A [proposta v1.1](contrato_dados_v1_1.md) detalha a aplicação dessas regras e os ajustes solicitados na revisão do PR #12. A lista de [métricas](metricas.md) conserva opções para a escolha do painel.
 
 ## Regras de implementação
 
@@ -14,7 +14,7 @@ João aprovou as regras abaixo para a preparação e a auditoria. A dupla ainda 
 
 | Proposta | Regra |
 |---|---|
-| P-01 · Cursos | Buscar 25–40 grupos CINE. Atribuir um grupo por código, medir cobertura e verificar a equivalência dos rótulos antes de comparar anos. |
+| P-01 · Cursos | Buscar 25–40 grupos CINE. Atribuir um grupo por ano e código, medir cobertura e verificar a equivalência dos rótulos antes de comparar anos. |
 | P-02 · Modalidade | Separar presencial e EaD. Somar apenas métricas comparáveis. Vagas, inscrições e contagem municipal de cursos ficam restritas ao presencial. |
 | P-03 · Território | Usar município de oferta ou polo. Guardar chaves inválidas para auditoria e excluí-las dos fatos. |
 | P-04 · Ranking | Ordenar por matrículas de graduação por código de IES no ano comum mais recente validado. Exigir cobertura das duas modalidades para o Top 10 geral. |

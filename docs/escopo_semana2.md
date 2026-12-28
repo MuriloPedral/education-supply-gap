@@ -23,7 +23,7 @@ A mudança implementada por Murilo é operacional. O downloader mantém o ZIP e 
 
 A correção [4690864](https://github.com/MuriloPedral/education-supply-gap/commit/4690864071f34d4ae1ac9cdcec86dd4b57f73df8) permite aos scripts de auditoria localizar esses ZIPs. Para usar o manifesto, deixe `RADAR_ZIPS` sem definir. Se ela estiver definida, os scripts usam exclusivamente a pasta indicada pelo João. Sem a variável e sem uma entrada anual, procuram o nome antigo em `data/raw/semana2/`.
 
-### Como reproduzir depois de incorporar o PR #10
+### Como reproduzir a conferência do Superior
 
 Com Python 3.12 e ambiente virtual ativo, execute na raiz do projeto.
 
@@ -35,12 +35,25 @@ python -m src.ingestion.download --fonte censo_superior --anos 2024
 python scripts/semana2/superior.py 2024
 ```
 
-Murilo validou os oito ZIPs do Superior e os 16 CSVs de 2017–2024. Passaram 17 testes e a verificação de 192 definições de campos. A auditoria do Superior foi executada para as oito edições. A execução integrada com os 24 ZIPs e a reconciliação da Bronze continuam pendentes.
+## Situação após a integração dos PRs #10 e #13
+
+A `develop` contém a ingestão do Superior, a [Bronze do Escolar](ingestao_escolar.md), o [conector do IBGE](ingestao_ibge.md) e a leitura dos anexos ODS da Sinopse. A [auditoria](../scripts/semana2/README.md) descreve a execução integrada. A Bronze de cursos e IES continua pendente. A conferência dos ZIPs por si só não conclui essa etapa.
+
+## O que a dupla revisa antes da Silver
+
+A [proposta v1.1](contrato_dados_v1_1.md) incorpora os oito pontos da revisão do João. Murilo propõe substituir `fact_demanda` por `fact_contexto_educacional`. A mudança afeta os modelos futuros, sem migração de tabelas existentes.
+
+1. **CINE** · Usar ano e código, preservar o nome original e condicionar comparações à equivalência validada.
+2. **Ranking** · Conferir a unicidade anual da IES, reconciliar matrículas por modalidade e reavaliar as lacunas depois de cada filtro.
+3. **Vagas** · Manter nulas as razões sem denominador positivo e propagar alertas por turno e tipo.
+4. **Escolar** · Medir a cobertura municipal por ano. Tempo integral desde 2017, técnico integrado e séries em 2023–2024.
+5. **IBGE** · Exigir 232 chaves, 203 totais e 29 valores de 18–24 anos. Conservar a chave de 2023 com referência e medidas nulas.
+6. **Campos A–E** · Acordar agora a interface lógica. Agregar escolas antes da junção municipal com população. Implementar a Silver na Semana 3 e a Gold e o warehouse na Semana 4.
+7. **Lotes** · Registrar os caminhos, edições, versões e hashes das entradas, inclusive das referências usadas.
+8. **Privacidade** · Exigir base válida por indicador sensível, limiar 10 e proteção complementar contra dedução.
 
 ## Próximas entregas
 
-1. **João** revisa o PR #10. Após o merge, integra o Censo Escolar e o IBGE. A Sinopse requer leitura dos anexos ODS 8.2 e 8.3. A consulta do IBGE segue um fluxo próprio, fora de `--todas`.
-2. **Murilo** prepara a Bronze de cursos e IES em tabelas separadas. Confere contagens por edição, preservação dos códigos, versões e reprocessamento sem duplicação.
-3. **Em dupla**, definir quem executa a conferência da Sinopse e comparar o lote integrado com as auditorias. Antes da Silver, registrar na Issue #11 os nomes, tipos, chaves, caminhos e regras de cobertura acordados. Conferir a retirada da proxy em todos os consumidores, inclusive dbt. A definição dos gráficos pode esperar.
-
-O [contrato v1](https://github.com/MuriloPedral/education-supply-gap/blob/0b8fb75/docs/contrato_dados_v1.md) registra o acordo da Semana 1. A revisão proposta depende da confirmação de ambos. As referências metodológicas da Semana 2 estão nas [decisões](https://github.com/MuriloPedral/education-supply-gap/blob/0b8fb75/docs/decisoes.md), no [catálogo](https://github.com/MuriloPedral/education-supply-gap/blob/0b8fb75/docs/data_catalog.md) e nas [métricas](https://github.com/MuriloPedral/education-supply-gap/blob/0b8fb75/docs/metricas.md).
+- **Murilo** implementa a Bronze do Superior para cursos e IES, com reconciliação por ano e testes de reprocessamento.
+- **João** revisa a nova proposta no [PR #12](https://github.com/MuriloPedral/education-supply-gap/pull/12) e verifica as exigências sobre o Escolar, a população e o dbt.
+- **Ambos** registram o aceite na [Issue #11](https://github.com/MuriloPedral/education-supply-gap/issues/11) antes da Silver e conferem os resultados do lote integrado. A escolha dos gráficos continua na Semana 8.
