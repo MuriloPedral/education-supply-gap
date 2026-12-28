@@ -1,6 +1,6 @@
 # Indicadores disponíveis para escolha de João e Murilo
 
-Este documento orienta a preparação dos dados. A dupla escolhe as páginas, os indicadores e os filtros ao construir o painel. Os números de auditoria são internos. O [contrato da Semana 1](contrato_dados_v1.md) aguarda revisão conjunta. Nesta auditoria, P-05 substitui a estimativa de concluintes por matrículas declaradas do médio. P-08 substitui a taxa de ocupação por duas razões de ingressantes por 100 vagas, separando novas e remanescentes.
+Este documento orienta a preparação dos dados. A dupla escolhe as páginas, os indicadores e os filtros ao construir o painel. Os números de auditoria são internos. A [revisão v1.1](contrato_dados_v1_1.md) detalha a interface proposta para os grupos A–E. Nesta auditoria, P-05 substitui a estimativa de concluintes por matrículas declaradas do médio. P-08 substitui a taxa de ocupação por duas razões de ingressantes por 100 vagas, separando novas e remanescentes.
 
 ## O que preservar antes de construir o painel
 
@@ -24,9 +24,9 @@ Manter também ingressantes, matrículas e concluintes por modalidade e identifi
 - Comparar anos apenas quando houver recortes equivalentes. Alteração de nome de IES ou de rótulo CINE exige verificar os códigos e o conteúdo. Não comparar diretamente o mesmo nome sem essa conferência.
 - Exibir ano, fonte, universo, cobertura e indisponibilidades. Aplicar a proteção R.17 antes de qualquer publicação e verificar se filtros permitem deduzir valores suprimidos. Usar a referência histórica de 14 municípios do núcleo até revisão conjunta.
 
-## Integração a combinar
+## Integração
 
-A lista de campos vai além da Silver inicial. Antes de congelar a estrutura, João e Murilo devem combinar como guardar as aberturas de B a E, a sede em A, a escala do HHI e a substituição da taxa genérica pelos dois indicadores do grupo C. O cálculo por filtros exige dados por IES e por rótulo CINE, não apenas as somas regionais desta auditoria. A integração com o downloader fica separada desta análise local.
+Usar o mesmo lote no Spark e no dbt. Preservar ano, código e nome original do CINE e exigir equivalência validada antes de comparar séries. Agregar o Escolar por município e ano antes de juntar à população em `fact_contexto_educacional`. Avaliar se a cobertura altera a composição ou a ordem do ranking após cada filtro. Suspender as posições incertas. Uma razão sem vagas válidas fica nula e o alerta acompanha os agregados afetados.
 
 ## Cálculos por recorte
 
@@ -41,4 +41,4 @@ Somar os componentes após filtrar ano, território e dimensões compatíveis. P
 | E | Matrículas declaradas / turmas do médio. 100 × matrículas da categoria / matrículas declaradas | Conferir redes, escolas ativas, ausências e disponibilidade de cada campo por ano |
 | População | 1.000 × vagas presenciais / população do mesmo ano e território, total ou de 18 a 24 anos | Validar 29 municípios e, para jovens, sete idades por município |
 
-A auditoria gera um subconjunto regional dessas métricas. O [catálogo](data_catalog.md) informa fontes e limites. Antes da publicação, vincular cada resultado à edição e ao lote de origem, versão do cálculo, fórmula, unidade, recorte, cobertura e teste. Aplicar R.17 com limiar 10 sobre a base válida, supressão complementar e testes de dedução por filtros e totais.
+A auditoria gera um subconjunto regional dessas métricas. O [catálogo](data_catalog.md) informa fontes e limites. Antes da publicação, vincular cada resultado à edição e ao lote de origem, versão do cálculo, fórmula, unidade, recorte, cobertura e teste. Bloquear indicadores sensíveis sem base válida conhecida. Aplicar R.17 com limiar 10, supressão complementar e testes de dedução por filtros e totais.
