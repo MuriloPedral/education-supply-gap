@@ -39,7 +39,7 @@ python scripts/semana2/executar.py
 python scripts/semana2/conferir_integracoes.py
 ```
 
-O último comando confere os hashes do lote do IBGE e as 232 chaves municipais contra os totais e as lacunas da referência regional. Para cada ano do Escolar, reconta o CSV nacional e compara o cabeçalho e as linhas com o Parquet. Na RMC, confere escolas, municípios, matrículas, turmas, tempo integral, técnico integrado quando disponível e escolas ativas com total ausente. Para verificar o reuso, repita os dois comandos de ingestão de IBGE e Bronze e confirme os mesmos lotes. A Bronze de cursos e IES exige conferência própria.
+O último comando confere os hashes do lote do IBGE e as 232 chaves municipais contra os totais e as lacunas da referência regional. Para cada ano do Escolar, reconta o CSV nacional e compara o cabeçalho e as linhas com o Parquet. Na RMC, confere escolas, municípios, matrículas, turmas, tempo integral, técnico integrado quando disponível e escolas ativas com total ausente. Para verificar o reuso, repita os dois comandos de ingestão de IBGE e Bronze e confirme os mesmos lotes. Para cursos e IES, siga o [guia da Bronze do Censo Superior](../../docs/bronze_superior.md) e execute `python scripts/semana2/conferir_superior.py`.
 
 ## Conferências
 
