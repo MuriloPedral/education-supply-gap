@@ -1,10 +1,10 @@
 # Auditoria local da Semana 2
 
-A conferência cobre a RMC de 2017 a 2024. Consulte o [catálogo](../../docs/data_catalog.md), as [decisões](../../docs/decisoes.md) e as [métricas](../../docs/metricas.md). A integração com a Bronze depende da entrega do downloader, extração segura e manifesto de execução.
+A conferência cobre a RMC de 2017 a 2024. Consulte o [catálogo](../../docs/data_catalog.md), as [decisões](../../docs/decisoes.md) e as [métricas](../../docs/metricas.md). A auditoria dos ZIPs e a conferência das integrações são etapas separadas.
 
 ## Instalação e execução
 
-Use Python 3.12 em ambiente virtual na raiz do repositório. Versão testada 3.12.14. Os [24 SHA-256](hashes.txt) identificam os ZIPs originais das três [fontes anuais](../../config/sources.yml). Coloque-os em `data/raw/semana2/` ou defina `RADAR_ZIPS` para uma pasta existente. Não extraia os arquivos.
+Use Python 3.12 em ambiente virtual na raiz do repositório. Versão testada 3.12.14. Os [24 SHA-256](hashes.txt) identificam os ZIPs originais das três [fontes anuais](../../config/sources.yml). O executor lê os ZIPs indicados em `data/raw/<destino>/_manifest.json` e confere os 24 hashes antes da execução completa. Se faltar a entrada de uma edição, procura o nome histórico em `data/raw/semana2/`. Para usar exclusivamente uma pasta plana, defina `RADAR_ZIPS` para ela. Os nomes históricos seguem a tabela abaixo. Uma entrada inválida do manifesto interrompe a leitura. Não é preciso copiar ou renomear os ZIPs do downloader.
 
 | Fonte | 2017 a 2023 | 2024 |
 |---|---|---|
@@ -24,6 +24,22 @@ python scripts/semana2/executar.py
 ```
 
 O executor verifica os hashes antes de processar os arquivos. Se uma edição mudar, investigar antes de atualizar as referências. Ele usa a [série demográfica regional](populacao.csv) preservada para reprodução. Para consultar o IBGE novamente com internet, rode `python scripts/semana2/populacao.py` após a execução e compare a nova saída com a versão preservada. O executor restaura a versão preservada a cada execução.
+
+## Conferir a Bronze Escolar e o IBGE
+
+Para reproduzir a integração, deixe `RADAR_ZIPS` sem definir. Use os manifestos do [downloader](../../docs/ingestao_superior.md), da [Bronze Escolar](../../docs/ingestao_escolar.md) e do [IBGE](../../docs/ingestao_ibge.md). A primeira execução baixa os dados ausentes. A consulta de população é independente de `--todas`.
+
+```powershell
+python -m pip install -r requirements.txt -r scripts/semana2/requirements.txt
+python -m unittest discover -s tests
+python -m src.ingestion.download --todas
+python -m src.ingestion.ibge_sidra
+python -m src.ingestion.bronze_escolar
+python scripts/semana2/executar.py
+python scripts/semana2/conferir_integracoes.py
+```
+
+O último comando confere os hashes do lote do IBGE e as 232 chaves municipais contra os totais e as lacunas da referência regional. Para cada ano do Escolar, reconta o CSV nacional e compara o cabeçalho e as linhas com o Parquet. Na RMC, confere escolas, municípios, matrículas, turmas, tempo integral, técnico integrado quando disponível e escolas ativas com total ausente. Para verificar o reuso, repita os dois comandos de ingestão de IBGE e Bronze e confirme os mesmos lotes. A Bronze de cursos e IES exige conferência própria.
 
 ## Conferências
 

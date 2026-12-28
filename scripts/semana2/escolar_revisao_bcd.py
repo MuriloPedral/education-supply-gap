@@ -6,7 +6,7 @@ import unicodedata
 from zipfile import ZipFile
 from openpyxl import load_workbook
 
-from caminhos import BASE, LOCAL
+from caminhos import BASE, localizar_zip
 PADROES = {
     "QT_ING": ["ingressantes"],
     "QT_ING_18_24": ["ingressantes", "18 a 24"],
@@ -67,7 +67,7 @@ if __name__ == "__main__":
         out = csv.writer(f)
         out.writerow(["ano", "campo", "status", "termo_ausente", "definicao"])
         for ano in range(2017, 2025):
-            arquivo = LOCAL / ("superior.zip" if ano == 2024 else f"superior_{ano}.zip")
+            arquivo = localizar_zip("superior.zip" if ano == 2024 else f"superior_{ano}.zip")
             if not arquivo.exists():
                 print(ano, "pendente")
                 continue

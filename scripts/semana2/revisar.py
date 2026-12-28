@@ -6,7 +6,7 @@ import sys
 import zipfile
 from collections import Counter, defaultdict
 
-from caminhos import BASE, LOCAL, ROOT
+from caminhos import BASE, ROOT, localizar_zip
 
 
 def ler(path):
@@ -28,7 +28,7 @@ if len(RMC) != 29:
 
 def arquivo(fonte, ano):
     nome = ("sinopse_ok" if fonte == "sinopse" else fonte) if ano == 2024 else f"{fonte}_{ano}"
-    return LOCAL / (nome + ".zip")
+    return localizar_zip(nome + ".zip")
 
 
 def registros(fonte, ano, marcador):

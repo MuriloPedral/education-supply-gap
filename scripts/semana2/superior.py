@@ -7,7 +7,7 @@ from zipfile import ZipFile
 import pandas as pd
 from openpyxl import load_workbook
 
-from caminhos import BASE, LOCAL, ROOT
+from caminhos import BASE, ROOT, localizar_zip
 REF = pd.read_csv(ROOT / 'config/municipios_rmc.csv', dtype=str)
 RMC = set(REF.co_municipio)
 if len(REF) != 29 or len(RMC) != 29:
@@ -133,7 +133,7 @@ def check(y, d, dim, missing, docs):
 
 
 def run(y):
-    path = LOCAL / ('superior.zip' if y==2024 else f'superior_{y}.zip')
+    path = localizar_zip('superior.zip' if y==2024 else f'superior_{y}.zip')
     with ZipFile(path) as z:
         docs = dictionary(z,y)
         d, missing = read_data(z,y)

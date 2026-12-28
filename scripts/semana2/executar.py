@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from caminhos import BASE, LOCAL
+from caminhos import BASE, localizar_zip
 
 PASTA = Path(__file__).resolve().parent
 
@@ -15,7 +15,7 @@ def verificar():
     nomes = set()
     for linha in arquivos:
         esperado, nome = linha.split()
-        with (LOCAL / nome).open("rb") as entrada:
+        with localizar_zip(nome).open("rb") as entrada:
             obtido = hashlib.file_digest(entrada, "sha256").hexdigest()
         if obtido != esperado.lower():
             raise ValueError(f"Edição divergente: {nome}")
