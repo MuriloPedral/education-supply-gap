@@ -29,10 +29,11 @@ sources:
     prefixo_auditoria: sinopse
     zip_2024: sinopse_ok.zip
     formato: ods
-    anexos_regex: "(?i)tab_8_[23]_dados_gerais_por_curso_[0-9]{4}[.]ods$"
+    anexos_regex: "(?i)(?:anexo_II(?:I)?_)?tab_8_(?P<anexo>[23])_dados_gerais_por_curso_[0-9]{4}[.]ods$"
 
 # Referências externas ao fluxo de ZIPs.
 referencias:
+  municipios_br: "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado"
   municipios_pr: "https://servicodados.ibge.gov.br/api/v1/localidades/estados/41/municipios?view=nivelado"
   estimativas:
     tabela: 6579

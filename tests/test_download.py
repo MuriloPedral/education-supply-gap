@@ -109,6 +109,14 @@ class DownloadTests(unittest.TestCase):
         ods = download.extract_files(self.zip, SOURCES["sinopse_superior"], 2024, self.root)
         self.assertEqual(set(ods), {"8.2", "8.3"})
 
+    def test_sinopse_real_com_prefixos(self):
+        nomes = [f"anexo_{'I' * n}_tab_8_{n}_dados_gerais_por_curso_2017.ods"
+                 for n in (1, 2, 3)]
+        self.create_zip(*nomes)
+        ods = download.extract_files(self.zip, SOURCES["sinopse_superior"], 2017, self.root)
+        self.assertEqual({k: v["arquivo"] for k, v in ods.items()},
+                         {"8.2": nomes[1], "8.3": nomes[2]})
+
     @patch.object(download.time, "sleep")
     @patch.object(download, "urlopen")
     def test_retry_after_incomplete_transfer(self, request, sleep):

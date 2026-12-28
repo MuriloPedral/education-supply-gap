@@ -89,13 +89,14 @@ def extract_files(archive, cfg, year, staging, cached_files=None):
             if member.is_dir():
                 continue
             for role, pattern in patterns.items():
-                if not re.fullmatch(pattern, path.name):
+                match = re.fullmatch(pattern, path.name)
+                if not match:
                     continue
                 if Path(path.name).stem.split("_")[-1] != str(year):
                     raise ValueError(f"Ano divergente: {member.filename}")
                 key = role
                 if role == "anexos":
-                    key = "8." + path.name.split("_")[2]
+                    key = "8." + match["anexo"]
                 if key in selected or kind not in (0, stat.S_IFREG) or member.file_size == 0:
                     raise ValueError(f"Membro duplicado, especial ou vazio: {member.filename}")
                 selected[key] = member
